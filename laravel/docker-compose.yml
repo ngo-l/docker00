@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: laravel_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/sites-available:/etc/nginx/sites-available:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./laravel-app:/var/www/html:ro
+    depends_on:
+      - php
+    networks:
+      - laravel_network
+    restart: unless-stopped
+
+  php:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    container_name: laravel_php
+    volumes:
+      - ./laravel-app:/var/www/html
+    depends_on:
+      - mysql
+    networks:
+      - laravel_network
+    restart: unless-stopped
+    environment:
+      - PHP_MEMORY_LIMIT=256M
+
+  mysql:
+    image: mysql:8.0
+    container_name: laravel_mysql
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: dL28eXUPL9PU
+      MYSQL_DATABASE: visionhk
+      MYSQL_USER: visionhk
+      MYSQL_PASSWORD: Lpa9i0u2SnMr
+    networks:
+      - laravel_network
+    restart: unless-stopped
+
+networks:
+  laravel_network:
+    driver: bridge
+
