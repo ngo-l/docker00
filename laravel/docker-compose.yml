@@ -37,7 +37,7 @@ services:
     image: mysql:8.0
     container_name: laravel_mysql
     ports:
-      - "3306:3306"
+      - "33100:3306"
     volumes:
       - ./mysql/data:/var/lib/mysql
     environment:
