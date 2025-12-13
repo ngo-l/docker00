@@ -6,7 +6,7 @@
 set -e  # Exit on any error
 
 # Repository directory path
-REPO_DIR="/var/www/html/vision-lms/public"
+REPO_DIR="/laravel/laravel-app/vision-lms"
 
 # Check if directory exists
 if [ ! -d "$REPO_DIR" ]; then
